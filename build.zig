@@ -164,7 +164,6 @@ pub fn build(b: *std.Build) void {
                     .flags = &.{},
                 });
                 glfw.root_module.addCMacro("_GLFW_X11", "1");
-                glfw.root_module.linkSystemLibrary("X11", .{});
             }
             if (options.enable_wayland) {
                 glfw.root_module.addCSourceFiles(.{
@@ -250,7 +249,6 @@ fn linkSystemLibs(b: *std.Build, compile_step: *std.Build.Step.Compile, target: 
             }
             if (options.enable_x11) {
                 compile_step.root_module.addCMacro("_GLFW_X11", "1");
-                compile_step.root_module.linkSystemLibrary("X11", .{});
             }
             if (options.enable_wayland) {
                 compile_step.root_module.addCMacro("_GLFW_WAYLAND", "1");
